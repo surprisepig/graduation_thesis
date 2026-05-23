@@ -1,0 +1,26 @@
+# Local planning / brainstorming artifacts
+.superpowers/
+
+# Dependency folders
+node_modules/
+
+# LaTeX generated files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Office temporary files
+~$*
