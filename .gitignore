@@ -4,6 +4,12 @@
 # Dependency folders
 node_modules/
 
+# Downloaded external tools / archives
+答辩/ppt-master-main/
+答辩/ppt-master-main.zip
+答辩/ppt-master/
+答辩/ppt-master.zip
+
 # LaTeX generated files
 *.aux
 *.bbl
