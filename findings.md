@@ -37,3 +37,19 @@
 - Insert thesis figures as cropped image regions with native callouts.
 - Add speaker notes on every slide.
 
+## GitHub Guide Sync
+
+- Checked `https://github.com/surprisepig/graduation_thesis` and fetched `origin` on 2026-05-24.
+- Local `main` is aligned with `origin/main` at commit `30f993b Organize defense PPT production assets`.
+- Active guide files:
+  - `docs/superpowers/plans/2026-05-24-defense-ppt-production.md`
+  - `docs/superpowers/specs/2026-05-23-defense-ppt-outline-design.md`
+  - `docs/defense-ppt-slide-asset-map.md`
+
+## Thesis/PPT Script Review
+
+- Cover information: student `诸锦玺`, student ID `221900069`, advisor `丁孙安 特聘教授`, institute `集成电路学院`, title `β-Ga2O3 氧化镓 MOSFET 功率器件仿真设计`, submitted `2026 年 5 月 15 日`.
+- Chapter 4 provides the main defense result chain: baseline no-field-plate problem, passivation/source field plate, field-plate length and height, HfO2 vs Al2O3, XL3 position, and T-gate tradeoff.
+- Existing `答辩/generate_ppt.py` already creates a 10-slide draft, but it is not fully aligned with the current guide: it uses a blue visual system, includes a contents-style structure, and has an Areafactor table on the turn-off/breakdown slide.
+- Existing `答辩/create_ga2o3_ppt.js` targets a broader "氧化镓最新研究进展" literature deck, not the thesis defense deck.
+- For final production, reuse useful helper patterns but follow the new 10-slide guide and avoid the old Areafactor-facing slide content.

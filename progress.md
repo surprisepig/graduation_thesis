@@ -23,3 +23,50 @@
 - Wrote `docs/defense-ppt-slide-asset-map.md` with slide titles, figure candidates, native editable elements, risk notes, and speaker note intent.
 - Created `答辩/defense_ppt_work/figure_manifest.md` and `答辩/defense_ppt_work/slide_notes.md`.
 - Updated `task_plan.md`: slide asset mapping is complete; production project preparation is now in progress.
+- Rechecked GitHub origin; local `main` is aligned with `origin/main` at `30f993b`, so the local guide files are current.
+- Reviewed thesis cover information, Chapter 4 result chain, slide notes, figure manifest, and existing PPT generation scripts.
+- Identified that `答辩/generate_ppt.py` should not be used as-is because it conflicts with the newer no-Areafactor and restrained purple-red visual direction.
+- Created `答辩/build_defense_deck.js` using `pptxgenjs` to generate a 10-slide editable defense deck with native text, shapes, tables, page numbers, local thesis figures, and speaker notes.
+- Generated `答辩/defense_ppt_work/221900069_诸锦玺_本科毕业论文答辩.pptx`.
+- Exported PDF preview `答辩/defense_ppt_work/221900069_诸锦玺_本科毕业论文答辩.pdf` and PNG previews under `答辩/defense_ppt_work/preview_png/` using PowerPoint COM.
+- Fixed slide 7 by generating cropped field-distribution assets under `答辩/defense_ppt_work/derived_assets/`, making the field-plate transition clearer.
+- Verified the final PPTX structure: 10 slides and 10 notes slides.
+- Checked unpacked slides/notes for `Areafactor`, old deck title text, and placeholder text; no matches in actual slide or note XML.
+- Revised the deck after user feedback:
+  - replaced meta takeaway text such as "答辩主线" and "5 分钟答辩节奏" with thesis-specific conclusion sentences;
+  - added mechanism-analysis blocks to slide 7 for no-field-plate behavior, field-plate modulation, and follow-up optimization direction;
+  - regenerated PPTX, PDF, and preview contact sheet.
+- Re-verified: 10 slides, 10 notes slides, and no matches for `答辩主线`, `5 分钟答辩节奏`, `Areafactor`, old deck title text, or placeholder text in slides/notes.
+- Revised slides 2 and 3 after user feedback that they felt underfilled:
+  - slide 2 now adds a parameter-reading row for bandgap, critical breakdown field, BFOM, and thermal conductivity, plus three analysis blocks explaining the material-to-device gap, why TCAD is used, and the thesis object;
+  - slide 3 now adds a route-to-thesis mapping table and explicit optimization variables / evaluation metrics blocks;
+  - fixed the title-bar kicker overlap by moving the small section label to the upper-right.
+- Regenerated PPTX, PDF, and preview contact sheet; re-verified 10 slides and 10 notes slides.
+- Revised slides 4-10 in the same denser style:
+  - slide 4 adds key structure parameters for Lg, Epi thickness, UID thickness, and gate oxide thickness;
+  - slide 5 replaces short labels with analysis blocks for output characteristics, transfer characteristics, and follow-up comparison role;
+  - slide 6 adds mechanism blocks for local high-field source, channel-thickness tradeoff, and optimization need;
+  - slide 8 adds result interpretation for field-plate length, height, and design implication;
+  - slide 9 adds key result callouts for HfO2, XL3=6 um, and T-gate tradeoff;
+  - slide 10 adds a key-results strip plus clearer future-work blocks.
+- Regenerated PPTX, PDF, and preview contact sheet; re-verified 10 slides, 10 notes slides, and no unwanted placeholder / Areafactor / old-title text in slides or notes.
+- Revised slide 9 after user feedback that the table was too large and the content was not rich enough:
+  - replaced the large three-column table with a denser analysis layout;
+  - kept the key structure figures but reduced their dominance;
+  - added three result chains for gate dielectric, XL3 gate position, and T-gate tradeoff;
+  - added a design-judgment panel separating high-BV priority, low-Ron priority, and balanced recommendation.
+- Regenerated PPTX/PDF/PNG previews and re-verified 10 slides, 10 notes slides, with no unwanted meta or placeholder text matches.
+- Revised global typography and color after user feedback:
+  - added a centralized font-size scaling helper and enlarged deck text by about 8%;
+  - changed the title-bar, cover, and ending-page palette from very dark burgundy to a lighter warm burgundy/gold academic palette;
+  - regenerated a separate optimized deck because the original PPTX file was locked by another process.
+- Exported the optimized deck to PDF/PNG previews, regenerated the preview contact sheet, and re-verified 10 slides and 10 notes slides.
+- Revised the deck again after user feedback about small text, empty cards, and cramped lower-card text:
+  - increased the global font scaling to about 14%;
+  - expanded and rewrote slide 2 parameter / motivation cards so the lower analysis row no longer feels empty or tiny;
+  - redesigned slide 3 optimization-variable and evaluation-metric cards to avoid narrow list text;
+  - enlarged slide 4 mini-stat cards and added more explanatory notes;
+  - expanded slide 5 baseline-analysis cards with clearer comparison logic;
+  - enlarged slide 6 and slide 10 analysis cards to prevent text from pressing against or spilling below the frame;
+  - enlarged slide 9 result-chain cards and design-judgment text while keeping the analysis layout.
+- Regenerated the optimized PPTX/PDF/PNG previews, rebuilt `preview_contact.png`, re-verified 10 slides and 10 notes slides, and successfully synced the optimized PPTX back to the original output filename.
