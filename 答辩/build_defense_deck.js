@@ -10,23 +10,23 @@ const DERIVED_DIR = path.join(OUT_DIR, "derived_assets");
 const OUT = path.join(OUT_DIR, process.env.DECK_OUT || "221900069_???_????????.pptx");
 
 const C = {
-  bg: "F8F6F3",
+  bg: "F7F9FC",
   white: "FFFFFF",
-  ink: "202124",
-  muted: "5F6368",
-  lightText: "FFF8F4",
-  line: "D8D2C8",
+  ink: "162033",
+  muted: "5B6678",
+  lightText: "F7FBFF",
+  line: "D8E0EA",
   panel: "FFFFFF",
-  panel2: "F4EEE8",
-  primary: "8A2F4D",
-  primaryDark: "6F2942",
-  primarySoft: "F0DEE6",
-  gold: "C69A3A",
-  goldSoft: "F6E8C9",
-  teal: "1F7A76",
-  blue: "2F5F8F",
-  danger: "B33A3A",
-  green: "337357",
+  panel2: "EEF3F8",
+  primary: "173B63",
+  primaryDark: "0E2B4C",
+  primarySoft: "E7EEF7",
+  gold: "B07A22",
+  goldSoft: "F3E6C6",
+  teal: "167C80",
+  blue: "2E5F8E",
+  danger: "A83A32",
+  green: "2F6F55",
 };
 
 const W = 10;
@@ -444,11 +444,12 @@ async function main() {
   // Slide 1
   {
     const s = pptx.addSlide();
-    addBg(s, C.primaryDark);
-    s.addShape("rect", { x: 0, y: 0, w: W, h: H, fill: { color: C.primaryDark }, line: { transparency: 100 } });
-    s.addShape("rect", { x: 0, y: 0, w: 0.24, h: H, fill: { color: C.gold }, line: { transparency: 100 } });
-    s.addShape("rect", { x: 0.38, y: 0.32, w: 9.1, h: 4.98, fill: { color: C.primaryDark, transparency: 100 }, line: { color: "B8899A", width: 0.8 } });
-    s.addText("本科毕业论文答辩", { x: 0.72, y: 0.66, w: 3, h: 0.24, margin: 0, fontFace: FONT, fontSize: fz(10), color: C.goldSoft, bold: true });
+    addBg(s, C.bg);
+    s.addShape("rect", { x: 0, y: 0, w: W, h: 0.18, fill: { color: C.primaryDark }, line: { transparency: 100 } });
+    s.addShape("rect", { x: 0, y: 0.18, w: W, h: 0.035, fill: { color: C.danger }, line: { transparency: 100 } });
+    s.addShape("rect", { x: 0.52, y: 0.62, w: 0.08, h: 3.75, fill: { color: C.primary }, line: { transparency: 100 } });
+    s.addShape("rect", { x: 0.68, y: 4.62, w: 8.8, h: 0.02, fill: { color: C.line }, line: { transparency: 100 } });
+    s.addText("本科毕业论文答辩", { x: 0.72, y: 0.68, w: 3, h: 0.24, margin: 0, fontFace: FONT, fontSize: fz(10), color: C.primary, bold: true });
     s.addText("β-Ga2O3 MOSFET\n功率器件仿真设计", {
       x: 0.72,
       y: 1.28,
@@ -458,7 +459,7 @@ async function main() {
       fontFace: FONT,
       fontSize: fz(27),
       bold: true,
-      color: C.white,
+      color: C.ink,
       breakLine: false,
       fit: "shrink",
     });
@@ -470,9 +471,9 @@ async function main() {
       margin: 0,
       fontFace: EN_FONT,
       fontSize: fz(11.5),
-      color: "F1DDE5",
+      color: C.muted,
     });
-    s.addShape("line", { x: 0.75, y: 3.08, w: 2.1, h: 0, line: { color: C.gold, width: 1.2 } });
+    s.addShape("line", { x: 0.75, y: 3.08, w: 2.1, h: 0, line: { color: C.danger, width: 1.2 } });
     addTable(
       s,
       [
@@ -485,9 +486,9 @@ async function main() {
       3.34,
       [1.05, 2.65],
       0.3,
-      { fontSize: fz(8.5), header: C.primary, align: "left" }
+      { fontSize: fz(8.5), header: C.primaryDark, align: "left" }
     );
-    s.addText("2026 年 5 月", { x: 7.7, y: 4.78, w: 1.5, h: 0.2, margin: 0, fontFace: FONT, fontSize: fz(9.5), color: C.goldSoft, align: "right" });
+    s.addText("2026 年 5 月", { x: 7.7, y: 4.78, w: 1.5, h: 0.2, margin: 0, fontFace: FONT, fontSize: fz(9.5), color: C.primary, align: "right" });
     s.addNotes("各位老师好，我的论文题目是 beta-Ga2O3 MOSFET 功率器件仿真设计。本文主要基于 Sentaurus TCAD，对横向氧化镓 MOSFET 的电学特性和结构优化进行研究。");
   }
 
@@ -656,7 +657,7 @@ async function main() {
     addMiniStat(s, "Epi 厚度", "175 nm", "承担横向导电并影响电流截面", 2.72, 3.3, 1.9, C.blue);
     addMiniStat(s, "UID 厚度", "300 nm", "影响关断耗尽和漏电路径", 4.82, 3.3, 1.9, C.teal);
     addMiniStat(s, "栅氧厚度", "30 nm", "决定栅介质耦合和沟道电势", 6.92, 3.3, 1.9, C.gold);
-    addPanel(s, 0.62, 4.12, 8.75, 0.36, { fill: C.goldSoft, line: "E6D2A3" });
+    addPanel(s, 0.62, 4.12, 8.75, 0.36, { fill: C.primarySoft, line: C.line });
     s.addText("结构决定电流路径与高场位置；物理模型决定导通、关断和击穿过程如何被 TCAD 描述。", {
       x: 0.84,
       y: 4.215,
@@ -761,7 +762,7 @@ async function main() {
     addBg(s);
     addTitle(s, "钝化层与源极场板使高场集中位置发生转移", "转折", 7);
     addPill(s, "无场板", 0.72, 0.96, 1.05, C.primary, C.primarySoft);
-    addPill(s, "钝化层 + 源极场板", 4.05, 0.96, 1.6, C.teal, "D8EEE9");
+    addPill(s, "钝化层 + 源极场板", 4.05, 0.96, 1.6, C.teal, "E2F2F2");
     await addImageContain(s, path.join(DERIVED_DIR, "image52_before_zoom.png"), 0.6, 1.28, 3.38, 1.55, { caption: "高场集中在栅极漏侧/局部漂移区", frame: true });
     await addImageContain(s, path.join(DERIVED_DIR, "image52_after_zoom.png"), 4.0, 1.28, 3.38, 1.55, { caption: "高场位置受场板末端显著影响", frame: true });
     s.addShape("rightArrow", { x: 3.5, y: 2.1, w: 0.34, h: 0.28, fill: { color: C.gold }, line: { transparency: 100 } });
@@ -963,9 +964,9 @@ async function main() {
   // Slide 10
   {
     const s = pptx.addSlide();
-    addBg(s, C.primaryDark);
-    s.addShape("rect", { x: 0, y: 0, w: W, h: H, fill: { color: C.primaryDark }, line: { transparency: 100 } });
-    s.addShape("rect", { x: 0, y: 0, w: W, h: 0.08, fill: { color: C.gold }, line: { transparency: 100 } });
+    addBg(s, C.bg);
+    s.addShape("rect", { x: 0, y: 0, w: W, h: 0.18, fill: { color: C.primaryDark }, line: { transparency: 100 } });
+    s.addShape("rect", { x: 0, y: 0.18, w: W, h: 0.035, fill: { color: C.danger }, line: { transparency: 100 } });
     s.addText("结构优化缓解局部电场集中并给出后续设计方向", {
       x: 0.65,
       y: 0.42,
@@ -975,7 +976,7 @@ async function main() {
       fontFace: FONT,
       fontSize: fz(18),
       bold: true,
-      color: C.white,
+      color: C.ink,
       fit: "shrink",
     });
     const cards = [
@@ -985,12 +986,12 @@ async function main() {
     ];
     cards.forEach(([t, d], i) => {
       const x = 0.72 + i * 3.05;
-      s.addShape("rect", { x, y: 1.14, w: 2.62, h: 1.2, fill: { color: "FEFCF9" }, line: { color: "D3A9B8", width: 0.7 } });
-      s.addShape("rect", { x, y: 1.14, w: 2.62, h: 0.08, fill: { color: i === 1 ? C.gold : C.primary }, line: { transparency: 100 } });
+      s.addShape("rect", { x, y: 1.14, w: 2.62, h: 1.2, fill: { color: C.white }, line: { color: C.line, width: 0.7 } });
+      s.addShape("rect", { x, y: 1.14, w: 2.62, h: 0.08, fill: { color: i === 1 ? C.danger : C.primary }, line: { transparency: 100 } });
       s.addText(t, { x: x + 0.18, y: 1.42, w: 2.25, h: 0.18, margin: 0, fontFace: FONT, fontSize: fz(10.5), bold: true, color: C.primary });
       s.addText(d, { x: x + 0.18, y: 1.76, w: 2.22, h: 0.34, margin: 0, fontFace: FONT, fontSize: fz(7.2), color: C.ink, fit: "shrink", align: "center" });
     });
-    s.addShape("rect", { x: 0.72, y: 2.72, w: 8.8, h: 0.54, fill: { color: C.primaryDark }, line: { color: "B8899A", width: 0.6 } });
+    s.addShape("rect", { x: 0.72, y: 2.72, w: 8.8, h: 0.54, fill: { color: C.primaryDark }, line: { color: C.primaryDark, width: 0.6 } });
     s.addText("关键结果", { x: 0.95, y: 2.91, w: 0.9, h: 0.14, margin: 0, fontFace: FONT, fontSize: fz(8.4), bold: true, color: C.goldSoft });
     s.addText("HfO2 栅介质 BV > 3000 V；XL3=6 μm 常规栅 BV=3588 V、Ron=1.32e-4 Ω·mm；T 型栅可降 Ron 但需警惕 BV 下降。", {
       x: 1.86,
@@ -1015,10 +1016,10 @@ async function main() {
       fontFace: FONT,
       fontSize: fz(17),
       bold: true,
-      color: C.goldSoft,
+      color: C.primary,
       align: "center",
     });
-    s.addText("221900069  诸锦玺", { x: 0.72, y: 5.08, w: 8.8, h: 0.16, margin: 0, fontFace: FONT, fontSize: fz(8), color: "F1DDE5", align: "center" });
+    s.addText("221900069  诸锦玺", { x: 0.72, y: 5.08, w: 8.8, h: 0.16, margin: 0, fontFace: FONT, fontSize: fz(8), color: C.muted, align: "center" });
     s.addNotes("总体来看，本文建立了横向 beta-Ga2O3 MOSFET 的 TCAD 分析框架，识别了无场板结构中的局部电场集中问题，并通过场板、栅介质和栅极结构优化分析了导通与耐压之间的折中关系。后续还可以进一步考虑界面缺陷、三维边缘效应、实验验证和热效应分析。谢谢各位老师，请批评指正。");
   }
 

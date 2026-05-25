@@ -70,3 +70,13 @@
   - enlarged slide 6 and slide 10 analysis cards to prevent text from pressing against or spilling below the frame;
   - enlarged slide 9 result-chain cards and design-judgment text while keeping the analysis layout.
 - Regenerated the optimized PPTX/PDF/PNG previews, rebuilt `preview_contact.png`, re-verified 10 slides and 10 notes slides, and successfully synced the optimized PPTX back to the original output filename.
+- Archived the accepted version to GitHub:
+  - commit `6a61d1f` (`Archive defense PPT draft`) was pushed to `origin/main`;
+  - only PPT production artifacts, previews, generation script, dependency files, and planning records were included.
+- Applied a National Natural Science Foundation / academic proposal style pass:
+  - changed the visual system from warm burgundy to deep academic navy with limited brick-red emphasis;
+  - changed cover and ending pages from dark full-background slides to clean white, structured report-style layouts;
+  - kept the enlarged typography and dense analysis blocks while making panels, tables, and takeaways use a cooler blue-gray hierarchy;
+  - generated `221900069_诸锦玺_本科毕业论文答辩_国自然学术风优化版.pptx` and matching PDF;
+  - synced the National-Natural-Science-style version back to the default PPTX/PDF filenames.
+- Rebuilt preview PNGs and `preview_contact.png`; re-verified 10 slides and 10 notes slides with no unwanted placeholder/meta text matches.
