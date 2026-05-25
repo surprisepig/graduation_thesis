@@ -106,43 +106,66 @@ function addTitle(slide, title, kicker, page) {
     x: 0,
     y: 0,
     w: W,
-    h: 0.64,
+    h: 0.12,
     fill: { color: C.primaryDark },
     line: { color: C.primaryDark, transparency: 100 },
   });
   slide.addShape("rect", {
     x: 0,
-    y: 0.64,
+    y: 0.12,
     w: W,
-    h: 0.055,
-    fill: { color: C.gold },
-    line: { color: C.gold, transparency: 100 },
+    h: 0.025,
+    fill: { color: C.danger },
+    line: { color: C.danger, transparency: 100 },
+  });
+  slide.addShape("rect", {
+    x: 0.52,
+    y: 0.32,
+    w: 0.07,
+    h: 0.42,
+    fill: { color: C.primary },
+    line: { transparency: 100 },
   });
   if (kicker) {
+    slide.addShape("rect", {
+      x: 8.72,
+      y: 0.28,
+      w: 0.74,
+      h: 0.25,
+      fill: { color: C.primarySoft },
+      line: { color: C.line, width: 0.5 },
+    });
     slide.addText(kicker, {
-      x: 8.75,
-      y: 0.19,
+      x: 8.78,
+      y: 0.34,
       w: 0.7,
-      h: 0.22,
+      h: 0.1,
       margin: 0,
       fontFace: EN_FONT,
-      fontSize: fz(8),
+      fontSize: fz(6.8),
       bold: true,
-      align: "right",
-      color: C.goldSoft,
+      align: "center",
+      color: C.primary,
     });
   }
   slide.addText(title, {
-    x: 0.5,
-    y: 0.12,
-    w: 8.8,
-    h: 0.4,
+    x: 0.68,
+    y: 0.29,
+    w: 7.95,
+    h: 0.36,
     margin: 0,
     fontFace: FONT,
-    fontSize: title.length > 25 ? fz(15.5) : fz(17),
+    fontSize: title.length > 25 ? fz(14.6) : fz(16),
     bold: true,
-    color: C.white,
+    color: C.ink,
     fit: "shrink",
+  });
+  slide.addShape("line", {
+    x: 0.52,
+    y: 0.78,
+    w: 8.94,
+    h: 0,
+    line: { color: C.line, width: 0.7 },
   });
   addFooter(slide, page);
 }
@@ -228,6 +251,101 @@ function addTakeaway(slide, text, x = 0.58, y = 4.72, w = 8.84) {
     bold: true,
     color: C.ink,
     fit: "shrink",
+  });
+}
+
+function addModuleLabel(slide, label, x, y, w, color = C.primary) {
+  slide.addShape("rect", {
+    x,
+    y,
+    w,
+    h: 0.24,
+    fill: { color },
+    line: { transparency: 100 },
+  });
+  slide.addText(label, {
+    x: x + 0.08,
+    y: y + 0.065,
+    w: w - 0.16,
+    h: 0.09,
+    margin: 0,
+    fontFace: FONT,
+    fontSize: fz(6.5),
+    bold: true,
+    color: C.white,
+    align: "center",
+    fit: "shrink",
+  });
+}
+
+function addGrantPanel(slide, label, title, body, x, y, w, h, color = C.primary) {
+  addPanel(slide, x, y, w, h, { fill: C.white, line: C.line });
+  addModuleLabel(slide, label, x, y, 0.72, color);
+  slide.addText(title, {
+    x: x + 0.86,
+    y: y + 0.08,
+    w: w - 1.0,
+    h: 0.18,
+    margin: 0,
+    fontFace: FONT,
+    fontSize: fz(8.8),
+    bold: true,
+    color,
+    fit: "shrink",
+  });
+  slide.addText(body, {
+    x: x + 0.18,
+    y: y + 0.38,
+    w: w - 0.36,
+    h: h - 0.45,
+    margin: 0,
+    fontFace: FONT,
+    fontSize: fz(7.2),
+    color: C.ink,
+    fit: "shrink",
+    breakLine: false,
+    valign: "top",
+  });
+}
+
+function addGrantStep(slide, n, title, body, x, y, w, h, color = C.primary) {
+  addPanel(slide, x, y, w, h, { fill: C.white, line: C.line, shadow: true });
+  slide.addShape("rect", { x, y, w: 0.42, h, fill: { color }, line: { transparency: 100 } });
+  slide.addText(String(n), {
+    x: x + 0.09,
+    y: y + 0.18,
+    w: 0.24,
+    h: 0.18,
+    margin: 0,
+    fontFace: EN_FONT,
+    fontSize: fz(10),
+    bold: true,
+    color: C.white,
+    align: "center",
+  });
+  slide.addText(title, {
+    x: x + 0.56,
+    y: y + 0.15,
+    w: w - 0.7,
+    h: 0.2,
+    margin: 0,
+    fontFace: FONT,
+    fontSize: fz(8.8),
+    bold: true,
+    color: C.ink,
+    fit: "shrink",
+  });
+  slide.addText(body, {
+    x: x + 0.56,
+    y: y + 0.47,
+    w: w - 0.7,
+    h: h - 0.55,
+    margin: 0,
+    fontFace: FONT,
+    fontSize: fz(7.0),
+    color: C.muted,
+    fit: "shrink",
+    breakLine: false,
   });
 }
 
@@ -496,21 +614,24 @@ async function main() {
   {
     const s = pptx.addSlide();
     addBg(s);
-    addTitle(s, "β-Ga2O3 兼具高耐压潜力与器件实现瓶颈", "背景", 2);
-    await addImageContain(s, "image2.png", 0.55, 0.88, 4.35, 1.28, { caption: "超宽禁带材料参数对比", frame: true });
-    const cards = [
-      ["材料优势", "高禁带 + 高击穿场\n支撑高压低损耗设计", C.primary],
-      ["器件瓶颈", "热导率与 p 型掺杂受限\n表面局部高场突出", C.danger],
-      ["本文切入", "从横向 MOSFET 出发\n用结构调控 Ron-BV", C.teal],
-    ];
-    cards.forEach(([t, d, color], i) => {
-      const x = 5.05 + i * 1.5;
-      addPanel(s, x, 0.93, 1.34, 1.26, { fill: C.white, line: C.line, shadow: true });
-      s.addShape("rect", { x, y: 0.93, w: 1.34, h: 0.08, fill: { color }, line: { transparency: 100 } });
-      s.addText(t, { x: x + 0.08, y: 1.12, w: 1.18, h: 0.2, margin: 0, fontFace: FONT, fontSize: fz(9.2), bold: true, color, align: "center" });
-      s.addText(d, { x: x + 0.12, y: 1.5, w: 1.1, h: 0.44, margin: 0, fontFace: FONT, fontSize: fz(7.8), color: C.ink, align: "center", fit: "shrink", breakLine: false });
-    });
-    addSectionLabel(s, "参数读法", 0.62, 2.48, 2);
+    addTitle(s, "立项依据：材料潜力需要通过器件结构兑现", "依据", 2);
+    await addImageContain(s, "image2.png", 0.58, 0.96, 4.25, 1.36, { caption: "超宽禁带材料参数对比", frame: true });
+    addGrantPanel(
+      s,
+      "科学问题",
+      "高击穿场优势为何没有自动转化为高 BV 器件？",
+      "β-Ga2O3 的材料参数给出高耐压低损耗潜力，但横向 MOSFET 的击穿通常由栅漏漂移区局部电势降落、表面介质耦合和几何边缘高场共同决定。因此，本答辩不泛讲材料背景，而把问题收束到结构如何调控局部电场。",
+      5.05,
+      0.96,
+      4.35,
+      1.36,
+      C.danger
+    );
+    addSectionLabel(s, "申请书式逻辑链", 0.62, 2.47, 2);
+    addGrantPanel(s, "依据 1", "材料上限", "禁带宽度和临界击穿场说明材料具备高压工作窗口，BFOM 提示低 Ron 与高 BV 可同时追求。", 0.58, 2.75, 2.75, 0.78, C.primary);
+    addGrantPanel(s, "依据 2", "器件瓶颈", "热导率、p 型掺杂和表面/界面高场会削弱实际器件性能，必须回到结构与电场分布。", 3.62, 2.75, 2.75, 0.78, C.danger);
+    addGrantPanel(s, "切入点", "本文对象", "以横向 MOSFET 为载体，用场板、栅介质、栅位置和 T 型栅比较 Ron-BV 权衡。", 6.66, 2.75, 2.75, 0.78, C.teal);
+    addSectionLabel(s, "关键参数读法", 0.62, 3.78, 2);
     const metrics = [
       ["禁带宽度", "4.8 eV", "抑制本征载流子，高温和高压下仍有工作窗口"],
       ["临界击穿场", "8 MV/cm", "漂移区可以更短，但更依赖局部电场管理"],
@@ -519,41 +640,11 @@ async function main() {
     ];
     metrics.forEach(([label, value, desc], i) => {
       const x = 0.55 + i * 2.25;
-      addPanel(s, x, 2.74, 2.02, 0.94, { fill: C.white, line: C.line });
-      s.addText(label, { x: x + 0.12, y: 2.9, w: 0.82, h: 0.18, margin: 0, fontFace: FONT, fontSize: fz(8.2), bold: true, color: C.muted });
-      s.addText(value, { x: x + 0.94, y: 2.84, w: 0.88, h: 0.25, margin: 0, fontFace: EN_FONT, fontSize: fz(12.4), bold: true, color: i === 3 ? C.danger : C.primary, align: "right", fit: "shrink" });
-      s.addText(desc, { x: x + 0.12, y: 3.2, w: 1.78, h: 0.26, margin: 0, fontFace: FONT, fontSize: fz(7.2), color: C.ink, fit: "shrink" });
+      addPanel(s, x, 4.04, 2.02, 0.6, { fill: C.white, line: C.line });
+      s.addText(label, { x: x + 0.12, y: 4.17, w: 0.72, h: 0.16, margin: 0, fontFace: FONT, fontSize: fz(7.2), bold: true, color: C.muted });
+      s.addText(value, { x: x + 0.9, y: 4.12, w: 0.92, h: 0.22, margin: 0, fontFace: EN_FONT, fontSize: fz(10.8), bold: true, color: i === 3 ? C.danger : C.primary, align: "right", fit: "shrink" });
+      s.addText(desc, { x: x + 0.12, y: 4.39, w: 1.78, h: 0.1, margin: 0, fontFace: FONT, fontSize: fz(5.8), color: C.muted, fit: "shrink" });
     });
-    addAnalysisItem(
-      s,
-      "从材料优势到器件问题",
-      "材料优势必须通过器件结构兑现；在横向 MOSFET 中，BV 最终受栅漏漂移区电势分布和局部高场限制。",
-      0.55,
-      3.78,
-      2.85,
-      0.72,
-      C.primary
-    );
-    addAnalysisItem(
-      s,
-      "为什么做 TCAD",
-      "TCAD 可在同一基准模型中分离场板、栅介质和栅位置影响，直接观察电流路径、漏电与击穿位置变化。",
-      3.58,
-      3.78,
-      2.85,
-      0.72,
-      C.blue
-    );
-    addAnalysisItem(
-      s,
-      "本文研究对象",
-      "以无场板横向 MOSFET 为起点，逐步引入钝化层、源极场板、栅介质、栅位置和 T 型栅，比较 Ron、BV 与场强。",
-      6.61,
-      3.78,
-      2.85,
-      0.72,
-      C.teal
-    );
     addTakeaway(s, "研究切入：利用 β-Ga2O3 高击穿场优势，同时通过结构设计缓解局部电场集中与导通-耐压折中。");
     s.addNotes("beta-Ga2O3 具有超宽禁带和较高理论临界击穿场，在高压、低损耗功率器件中有较大潜力。同时，它也存在低热导率、p 型掺杂困难以及局部电场集中等问题。因此，器件结构设计和电场调控是提升性能的重要方向。");
   }
@@ -562,72 +653,45 @@ async function main() {
   {
     const s = pptx.addSlide();
     addBg(s);
-    addTitle(s, "本文围绕“建模-问题-优化”展开 TCAD 仿真研究", "路线", 3);
-    const y = 0.92;
-    addFlowStep(s, "1", "无场板基准模型", "器件结构、掺杂、接触与网格", 0.56, y, 2.0, 1.05, C.primary);
-    addFlowStep(s, "2", "基础特性对比", "Id-Vd / Id-Vg / 关断趋势", 2.92, y, 2.0, 1.05, C.blue);
-    addFlowStep(s, "3", "局部高场识别", "击穿场强分布与电势降落", 5.28, y, 2.0, 1.05, C.danger);
-    addFlowStep(s, "4", "结构参数优化", "场板、栅介质、栅位置与 T 型栅", 7.64, y, 1.82, 1.05, C.teal);
-    for (const x of [2.62, 4.98, 7.34]) {
-      s.addShape("rightArrow", { x, y: y + 0.38, w: 0.22, h: 0.24, fill: { color: C.gold }, line: { transparency: 100 } });
-    }
-    addPanel(s, 0.7, 2.35, 8.6, 0.62, { fill: C.panel2, line: C.line });
-    s.addText("核心问题", { x: 0.96, y: 2.55, w: 1.05, h: 0.18, margin: 0, fontFace: FONT, fontSize: fz(10.5), bold: true, color: C.primary });
-    s.addText("在保证基准模型合理的前提下，如何缓解栅漏区域局部电场集中，并在导通电阻、关断漏电和击穿电压之间取得折中。", {
-      x: 2.05,
-      y: 2.53,
-      w: 6.8,
-      h: 0.34,
+    addTitle(s, "总体方案：围绕一个科学问题组织四项研究内容", "方案", 3);
+    addPanel(s, 0.64, 0.98, 8.78, 0.56, { fill: C.primarySoft, line: C.line });
+    s.addText("核心科学问题", { x: 0.88, y: 1.17, w: 1.18, h: 0.14, margin: 0, fontFace: FONT, fontSize: fz(8.8), bold: true, color: C.primary });
+    s.addText("如何通过场板、栅介质和栅形貌重新分配栅漏漂移区电势，在 Ron、关断漏电和 BV 之间取得可解释的结构折中。", {
+      x: 2.04,
+      y: 1.14,
+      w: 6.95,
+      h: 0.2,
       margin: 0,
       fontFace: FONT,
-      fontSize: fz(10),
+      fontSize: fz(8.8),
       color: C.ink,
       fit: "shrink",
     });
+    const y = 1.8;
+    addGrantStep(s, "1", "研究内容一：基准模型", "建立无场板横向 MOSFET；明确结构、掺杂、接触与物理模型。", 0.58, y, 2.08, 0.94, C.primary);
+    addGrantStep(s, "2", "研究内容二：特性校验", "用 Id-Vd / Id-Vg 给出导通、栅控和关断趋势的基准。", 2.9, y, 2.08, 0.94, C.blue);
+    addGrantStep(s, "3", "研究内容三：问题定位", "从场强和电势分布识别栅漏局部高场与击穿触发位置。", 5.22, y, 2.08, 0.94, C.danger);
+    addGrantStep(s, "4", "研究内容四：结构调控", "比较场板、HfO2、XL3 和 T 型栅对 Ron-BV 权衡的影响。", 7.54, y, 1.9, 0.94, C.teal);
+    for (const x of [2.68, 5.0, 7.32]) {
+      s.addShape("rightArrow", { x, y: y + 0.35, w: 0.18, h: 0.2, fill: { color: C.gold }, line: { transparency: 100 } });
+    }
     addTable(
       s,
       [
-        ["路线环节", "论文依据", "答辩页"],
-        ["结构与模型", "器件结构、物理模型、SDE/SDevice 流程", "第 4 页"],
-        ["基准特性", "输出特性、转移特性、关断行为", "第 5-6 页"],
-        ["问题定位", "无场板击穿时场强集中区域", "第 6-7 页"],
-        ["结构优化", "场板参数、栅介质、XL3、T 型栅", "第 7-9 页"],
+        ["申请书模块", "答辩中对应证据", "页码"],
+        ["研究基础", "结构模型、物理模型、基础电学特性", "4-5"],
+        ["关键问题", "无场板局部高场与击穿位置识别", "6-7"],
+        ["研究方案", "场板长度/高度、栅介质、XL3、T 型栅", "8-9"],
       ],
       0.72,
-      3.24,
-      [1.02, 3.18, 0.82],
-      0.26,
-      { fontSize: fz(7.0), header: C.primary }
+      3.18,
+      [1.22, 3.55, 0.72],
+      0.31,
+      { fontSize: fz(7.2), header: C.primary }
     );
-    addPanel(s, 6.05, 3.24, 1.62, 1.04, { fill: C.white, line: C.line });
-    s.addShape("rect", { x: 6.05, y: 3.24, w: 1.62, h: 0.08, fill: { color: C.teal }, line: { transparency: 100 } });
-    s.addText("优化变量", { x: 6.18, y: 3.42, w: 1.2, h: 0.2, margin: 0, fontFace: FONT, fontSize: fz(9.4), bold: true, color: C.teal });
-    s.addText("沟道/刻蚀厚度、场板长度与高度、栅介质、XL3 与 T 型栅", {
-      x: 6.18,
-      y: 3.75,
-      w: 1.28,
-      h: 0.34,
-      margin: 0,
-      fontFace: FONT,
-      fontSize: fz(7.8),
-      color: C.ink,
-      fit: "shrink",
-    });
-    addPanel(s, 7.86, 3.24, 1.62, 1.04, { fill: C.white, line: C.line });
-    s.addShape("rect", { x: 7.86, y: 3.24, w: 1.62, h: 0.08, fill: { color: C.gold }, line: { transparency: 100 } });
-    s.addText("评价指标", { x: 7.99, y: 3.42, w: 1.2, h: 0.2, margin: 0, fontFace: FONT, fontSize: fz(9.4), bold: true, color: C.gold });
-    s.addText("Id-Vd、Id-Vg、漏电、BV、Ron 与峰值电场位置共同判断优化效果", {
-      x: 7.99,
-      y: 3.75,
-      w: 1.28,
-      h: 0.34,
-      margin: 0,
-      fontFace: FONT,
-      fontSize: fz(7.8),
-      color: C.ink,
-      fit: "shrink",
-    });
-    addTakeaway(s, "技术路线以无场板结构为基准，把“电学特性对比”和“击穿场强分布”连接到后续结构参数优化。");
+    addGrantPanel(s, "变量", "结构设计空间", "沟道/刻蚀厚度、场板长度与高度、Al2O3/HfO2、XL3 和 T 型栅。", 6.46, 3.18, 1.42, 0.98, C.teal);
+    addGrantPanel(s, "指标", "判断依据", "Id-Vd、Id-Vg、漏电、BV、Ron 与峰值电场位置共同评价。", 8.04, 3.18, 1.38, 0.98, C.gold);
+    addTakeaway(s, "技术路线不是章节罗列，而是按“科学问题-研究内容-评价指标”组织后续结果。");
     s.addNotes("本文的工作可以概括为四步：首先建立无场板横向 MOSFET 基准模型；然后对输出和转移特性进行基础对比；接着分析无场板结构中的关断和击穿问题；最后围绕场板、栅介质、栅极位置和 T 型栅进行结构优化。");
   }
 

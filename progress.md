@@ -80,3 +80,10 @@
   - generated `221900069_诸锦玺_本科毕业论文答辩_国自然学术风优化版.pptx` and matching PDF;
   - synced the National-Natural-Science-style version back to the default PPTX/PDF filenames.
 - Rebuilt preview PNGs and `preview_contact.png`; re-verified 10 slides and 10 notes slides with no unwanted placeholder/meta text matches.
+- Revised the deck after user clarified that they wanted National-Natural-Science proposal-layout logic, not only a color change:
+  - replaced the large template-like content slide title bar with a proposal-report header: thin navy/red top rule, left title marker, right module tag;
+  - added reusable proposal-style components (`addGrantPanel`, `addGrantStep`, `addModuleLabel`);
+  - redesigned slide 2 from a background/parameter page into a "立项依据" page with evidence figure, scientific problem panel, application-logic chain, and compact parameter support row;
+  - redesigned slide 3 into a "总体方案" page organized by core scientific problem, four research contents, application-module evidence table, variables, and evaluation criteria;
+  - kept later result pages in the same proposal-report header system so the whole deck reads less like a generic defense template and more like a structured project-application presentation.
+- Generated `221900069_诸锦玺_本科毕业论文答辩_国自然本子布局版.pptx` and matching PDF, synced them to the default output filenames, rebuilt previews, and re-verified 10 slides / 10 notes.
