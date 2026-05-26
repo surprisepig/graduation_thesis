@@ -87,3 +87,8 @@
   - redesigned slide 3 into a "总体方案" page organized by core scientific problem, four research contents, application-module evidence table, variables, and evaluation criteria;
   - kept later result pages in the same proposal-report header system so the whole deck reads less like a generic defense template and more like a structured project-application presentation.
 - Generated `221900069_诸锦玺_本科毕业论文答辩_国自然本子布局版.pptx` and matching PDF, synced them to the default output filenames, rebuilt previews, and re-verified 10 slides / 10 notes.
+- Revised slide 1 cover after user pointed out the information table looked bad:
+  - removed the Excel-like table block;
+  - replaced it with a horizontal proposal-report information bar using subtle dividers and label/value pairs;
+  - kept the large title as the visual focus and preserved the National-Natural-Science proposal-style cover hierarchy.
+- Regenerated the layout-version PPTX/PDF, synced to default filenames, rebuilt preview contact sheet, and re-verified 10 slides / 10 notes.

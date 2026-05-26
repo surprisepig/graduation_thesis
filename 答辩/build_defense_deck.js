@@ -565,13 +565,13 @@ async function main() {
     addBg(s, C.bg);
     s.addShape("rect", { x: 0, y: 0, w: W, h: 0.18, fill: { color: C.primaryDark }, line: { transparency: 100 } });
     s.addShape("rect", { x: 0, y: 0.18, w: W, h: 0.035, fill: { color: C.danger }, line: { transparency: 100 } });
-    s.addShape("rect", { x: 0.52, y: 0.62, w: 0.08, h: 3.75, fill: { color: C.primary }, line: { transparency: 100 } });
-    s.addShape("rect", { x: 0.68, y: 4.62, w: 8.8, h: 0.02, fill: { color: C.line }, line: { transparency: 100 } });
-    s.addText("本科毕业论文答辩", { x: 0.72, y: 0.68, w: 3, h: 0.24, margin: 0, fontFace: FONT, fontSize: fz(10), color: C.primary, bold: true });
+    s.addShape("rect", { x: 0.62, y: 0.66, w: 0.08, h: 3.15, fill: { color: C.primary }, line: { transparency: 100 } });
+    s.addShape("rect", { x: 0.84, y: 4.54, w: 8.35, h: 0.02, fill: { color: C.line }, line: { transparency: 100 } });
+    s.addText("本科毕业论文答辩", { x: 0.86, y: 0.72, w: 3, h: 0.24, margin: 0, fontFace: FONT, fontSize: fz(10), color: C.primary, bold: true });
     s.addText("β-Ga2O3 MOSFET\n功率器件仿真设计", {
-      x: 0.72,
-      y: 1.28,
-      w: 8.7,
+      x: 0.86,
+      y: 1.22,
+      w: 7.95,
       h: 1.18,
       margin: 0,
       fontFace: FONT,
@@ -582,7 +582,7 @@ async function main() {
       fit: "shrink",
     });
     s.addText("Simulation Design of β-Ga2O3 MOSFET Power Devices", {
-      x: 0.74,
+      x: 0.88,
       y: 2.62,
       w: 8.4,
       h: 0.24,
@@ -591,21 +591,21 @@ async function main() {
       fontSize: fz(11.5),
       color: C.muted,
     });
-    s.addShape("line", { x: 0.75, y: 3.08, w: 2.1, h: 0, line: { color: C.danger, width: 1.2 } });
-    addTable(
-      s,
-      [
-        ["答辩人", "诸锦玺"],
-        ["学号", "221900069"],
-        ["指导教师", "丁孙安 特聘教授"],
-        ["院系", "南京大学集成电路学院"],
-      ],
-      0.78,
-      3.34,
-      [1.05, 2.65],
-      0.3,
-      { fontSize: fz(8.5), header: C.primaryDark, align: "left" }
-    );
+    s.addShape("line", { x: 0.88, y: 3.04, w: 2.1, h: 0, line: { color: C.danger, width: 1.1 } });
+    addPanel(s, 0.88, 3.34, 8.28, 0.72, { fill: C.white, line: C.line });
+    const info = [
+      ["答辩人", "诸锦玺"],
+      ["学号", "221900069"],
+      ["指导教师", "丁孙安 特聘教授"],
+      ["院系", "南京大学集成电路学院"],
+    ];
+    const itemW = 1.96;
+    info.forEach(([label, value], i) => {
+      const x = 1.02 + i * itemW;
+      if (i > 0) s.addShape("line", { x: x - 0.12, y: 3.48, w: 0, h: 0.42, line: { color: C.line, width: 0.6 } });
+      s.addText(label, { x, y: 3.52, w: 0.66, h: 0.12, margin: 0, fontFace: FONT, fontSize: fz(6.4), bold: true, color: C.muted });
+      s.addText(value, { x, y: 3.73, w: itemW - 0.28, h: 0.14, margin: 0, fontFace: FONT, fontSize: fz(7.8), color: C.ink, fit: "shrink" });
+    });
     s.addText("2026 年 5 月", { x: 7.7, y: 4.78, w: 1.5, h: 0.2, margin: 0, fontFace: FONT, fontSize: fz(9.5), color: C.primary, align: "right" });
     s.addNotes("各位老师好，我的论文题目是 beta-Ga2O3 MOSFET 功率器件仿真设计。本文主要基于 Sentaurus TCAD，对横向氧化镓 MOSFET 的电学特性和结构优化进行研究。");
   }
